@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Play, Sparkles } from "lucide-react";
+import { SignedIn, SignedOut, SignUpButton } from "@clerk/nextjs";
 
 export function Hero() {
   return (
@@ -27,10 +29,22 @@ export function Hero() {
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-300">
-          <Button size="lg" className="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white border-0 h-12 px-8 text-base">
-            Start Generating Free
-            <ArrowRight className="ml-2 size-4" />
-          </Button>
+          <SignedOut>
+            <SignUpButton mode="modal">
+              <Button size="lg" className="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white border-0 h-12 px-8 text-base">
+                Start Generating Free
+                <ArrowRight className="ml-2 size-4" />
+              </Button>
+            </SignUpButton>
+          </SignedOut>
+          <SignedIn>
+            <Link href="/dashboard">
+              <Button size="lg" className="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white border-0 h-12 px-8 text-base">
+                Go to Dashboard
+                <ArrowRight className="ml-2 size-4" />
+              </Button>
+            </Link>
+          </SignedIn>
           <Button size="lg" variant="outline" className="h-12 px-8 text-base bg-background/50 backdrop-blur-sm">
             <Play className="mr-2 size-4 text-indigo-400" />
             Watch Demo

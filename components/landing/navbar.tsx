@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
 
 export function Navbar() {
   return (
@@ -28,12 +29,26 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-4">
-          <Link href="/login" className="text-sm font-medium text-muted-foreground hover:text-primary hidden sm:block">
-            Sign In
-          </Link>
-          <Button className="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white border-0">
-            Get Started
-          </Button>
+          <SignedOut>
+            <SignInButton mode="modal">
+               <span className="text-sm font-medium text-muted-foreground hover:text-primary hidden sm:block cursor-pointer">
+                Sign In
+              </span>
+            </SignInButton>
+            <SignInButton mode="modal">
+              <Button className="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white border-0">
+               Get Started
+              </Button>
+            </SignInButton>
+          </SignedOut>
+          <SignedIn>
+            <Link href="/dashboard">
+              <Button className="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white border-0">
+                Dashboard
+              </Button>
+            </Link>
+            <UserButton />
+          </SignedIn>
         </div>
       </div>
     </nav>
